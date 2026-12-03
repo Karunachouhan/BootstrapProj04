@@ -113,15 +113,16 @@ public class UploadPhotoCtl extends HttpServlet {
 			log.error("Unable to retrieve user details", e);
 			e.printStackTrace();
 		}
+		String photoPath = PropertyReader.getValue("photoPath");
 
-		String photoPath = PropertyReader.getValue("photoPath.local");
-
-		String env = System.getProperty("env");
-
-		if ("docker".equals(env)) {
-			photoPath = PropertyReader.getValue("photoPath.docker");
-		}
-
+		/*
+		 * String photoPath = PropertyReader.getValue("photoPath.local");
+		 * 
+		 * String env = System.getProperty("env");
+		 * 
+		 * if ("docker".equals(env)) { photoPath =
+		 * PropertyReader.getValue("photoPath.docker"); }
+		 */
 		// User photo available
 		if (bean != null && DataValidator.isNotNull(bean.getPhoto())) {
 
@@ -217,14 +218,15 @@ public class UploadPhotoCtl extends HttpServlet {
 		log.info("Photo upload started");
 		System.out.println("image name: " + fileName);
 
-		String photoPath = PropertyReader.getValue("photoPath.local");
-
-		String env = System.getProperty("env");
-
-		if ("docker".equals(env)) {
-			photoPath = PropertyReader.getValue("photoPath.docker");
-		}
-		
+		/*
+		 * String photoPath = PropertyReader.getValue("photoPath.local");
+		 * 
+		 * String env = System.getProperty("env");
+		 * 
+		 * if ("docker".equals(env)) { photoPath =
+		 * PropertyReader.getValue("photoPath.docker"); }
+		 */
+		String photoPath = PropertyReader.getValue("photoPath");
 		System.out.println("folder path: " + photoPath);
 
 		File folder = new File(photoPath);

@@ -123,6 +123,17 @@ public interface ORSView {
 
 	/** Path of the railway list view page. */
 	public String RAILWAY_LIST_VIEW = PAGE_FOLDER + "/RailwayListView.jsp";
+	
+	public String LOST_AND_FOUND_VIEW = PAGE_FOLDER + "/LostAndFoundView.jsp";
+
+	public String LOST_AND_FOUND_LIST_VIEW = PAGE_FOLDER + "/LostAndFoundListView.jsp";
+	
+	public String PET_ADOPTION_VIEW = PAGE_FOLDER + "/PetAdoptionView.jsp";
+
+	public String PET_ADOPTION_LIST_VIEW = PAGE_FOLDER + "/PetAdoptionListView.jsp";
+	
+	
+	
 
 	/** URL of the error controller. */
 	public String ERROR_CTL = "/ctl/MarksheetCtl";
@@ -240,6 +251,16 @@ public interface ORSView {
 
 	/** URL of the railway list controller. */
 	public String RAILWAY_LIST_CTL = APP_CONTEXT + "/ctl/RailwayListCtl";
+	
+	public String LOST_AND_FOUND_CTL = APP_CONTEXT + "/ctl/LostAndFoundCtl";
+
+	public String LOST_AND_FOUND_LIST_CTL = APP_CONTEXT + "/ctl/LostAndFoundListCtl";
+	
+	public String PET_ADOPTION_CTL = APP_CONTEXT + "/ctl/PetAdoptionCtl";
+
+	public String PET_ADOPTION_LIST_CTL = APP_CONTEXT + "/ctl/PetAdoptionListCtl";
+	
+	
 
 	/** URL of the student report controller. */
 	public String STUDENT_REPORT_CTL = APP_CONTEXT + "/ctl/StudentReportCtl";
@@ -294,7 +315,5 @@ public interface ORSView {
 
 	/** Path of the faculty report JRXML file. */
 	public String FACULTY_REPORT_VIEW = "/reports/FacultyListReport.jrxml";
-	
-	
 
 }

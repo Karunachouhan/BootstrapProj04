@@ -367,6 +367,23 @@ body {
 							<li><a class="dropdown-item"
 								href="<%=ORSView.ONLINE_SHOPPING_LIST_CTL%>"> <%=ms.get("header.OnlineShoppingList")%>
 							</a></li>
+							
+							<li><a class="dropdown-item"
+								href="<%=ORSView.LOST_AND_FOUND_CTL%>"> Add Lost and Found
+							</a></li>
+
+							<li><a class="dropdown-item"
+								href="<%=ORSView.LOST_AND_FOUND_LIST_CTL%>">Lost and Found List
+							</a></li>
+							
+							<li><a class="dropdown-item"
+								href="<%=ORSView.PET_ADOPTION_CTL%>"> Add Pet Adoption
+							</a></li>
+
+							<li><a class="dropdown-item"
+								href="<%=ORSView.PET_ADOPTION_LIST_CTL%>">Pet Adoption List
+							</a></li>
+							
 						</ul></li>
 
 
