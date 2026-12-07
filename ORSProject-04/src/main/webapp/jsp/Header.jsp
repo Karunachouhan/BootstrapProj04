@@ -256,16 +256,15 @@ body {
 								<li><a class="dropdown-item"
 									href="<%=ORSView.MARKSHEET_LIST_CTL%>"> <%=ms.get("header.marksheetList")%>
 								</a></li>
-								
+
 								<li><a class="dropdown-item"
-									href="<%=ORSView.MARKSHEET_MERIT_LIST_CTL%>">Marit Marksheet
-								</a></li>
-								
+									href="<%=ORSView.MARKSHEET_MERIT_LIST_CTL%>">Marit
+										Marksheet </a></li>
+
 								<li><a class="dropdown-item"
-									href="<%=ORSView.GET_MARKSHEET_CTL%>"> Get Marksheet
-								</a></li>
-								
-								
+									href="<%=ORSView.GET_MARKSHEET_CTL%>"> Get Marksheet </a></li>
+
+
 
 							</ul>
 
@@ -367,23 +366,27 @@ body {
 							<li><a class="dropdown-item"
 								href="<%=ORSView.ONLINE_SHOPPING_LIST_CTL%>"> <%=ms.get("header.OnlineShoppingList")%>
 							</a></li>
-							
-							<li><a class="dropdown-item"
-								href="<%=ORSView.LOST_AND_FOUND_CTL%>"> Add Lost and Found
-							</a></li>
 
 							<li><a class="dropdown-item"
-								href="<%=ORSView.LOST_AND_FOUND_LIST_CTL%>">Lost and Found List
-							</a></li>
-							
+								href="<%=ORSView.LOST_AND_FOUND_CTL%>"> Add Lost and Found </a></li>
+
 							<li><a class="dropdown-item"
-								href="<%=ORSView.PET_ADOPTION_CTL%>"> Add Pet Adoption
-							</a></li>
+								href="<%=ORSView.LOST_AND_FOUND_LIST_CTL%>">Lost and Found
+									List </a></li>
+
+							<li><a class="dropdown-item"
+								href="<%=ORSView.PET_ADOPTION_CTL%>"> Add Pet Adoption </a></li>
 
 							<li><a class="dropdown-item"
 								href="<%=ORSView.PET_ADOPTION_LIST_CTL%>">Pet Adoption List
 							</a></li>
-							
+
+							<li><a class="dropdown-item"
+								href="<%=ORSView.PLANT_CARE_CTL%>">Add Plant Care </a></li>
+
+							<li><a class="dropdown-item"
+								href="<%=ORSView.PLANT_CARE_LIST_CTL%>">Plant Care List </a></li>
+
 						</ul></li>
 
 
@@ -608,14 +611,13 @@ body {
 								<li><a class="dropdown-item"
 									href="<%=ORSView.MARKSHEET_LIST_CTL%>"> <%=ms.get("header.marksheetList")%>
 								</a></li>
-								
+
 								<li><a class="dropdown-item"
-									href="<%=ORSView.MARKSHEET_MERIT_LIST_CTL%>">Marit Marksheet
-								</a></li>
-								
+									href="<%=ORSView.MARKSHEET_MERIT_LIST_CTL%>">Marit
+										Marksheet </a></li>
+
 								<li><a class="dropdown-item"
-									href="<%=ORSView.GET_MARKSHEET_CTL%>"> Get Marksheet
-								</a></li>
+									href="<%=ORSView.GET_MARKSHEET_CTL%>"> Get Marksheet </a></li>
 
 							</ul>
 
@@ -831,8 +833,8 @@ body {
 								href="<%=ORSView.JAVA_DOC_VIEW%>" target="_blank">Java Doc
 							</a></li> --%>
 					<li class="nav-item me-1 my-1"><a
-						class="btn btn-danger btn-sm "
-						href="<%=ORSView.JAVA_DOC_VIEW%>" target="_blank">Java Doc</a></li>
+						class="btn btn-danger btn-sm " href="<%=ORSView.JAVA_DOC_VIEW%>"
+						target="_blank">Java Doc</a></li>
 
 					<!-- Single buttons -->
 

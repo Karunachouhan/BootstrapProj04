@@ -132,6 +132,10 @@ public interface ORSView {
 
 	public String PET_ADOPTION_LIST_VIEW = PAGE_FOLDER + "/PetAdoptionListView.jsp";
 	
+	public String PLANT_CARE_VIEW = PAGE_FOLDER + "/PlantCareView.jsp";
+
+	public String PLANT_CARE_LIST_VIEW = PAGE_FOLDER + "/PlantCareListView.jsp";
+	
 	
 	
 
@@ -259,6 +263,10 @@ public interface ORSView {
 	public String PET_ADOPTION_CTL = APP_CONTEXT + "/ctl/PetAdoptionCtl";
 
 	public String PET_ADOPTION_LIST_CTL = APP_CONTEXT + "/ctl/PetAdoptionListCtl";
+	
+	public String PLANT_CARE_CTL = APP_CONTEXT + "/ctl/PlantCareCtl";
+
+	public String PLANT_CARE_LIST_CTL = APP_CONTEXT + "/ctl/PlantCareListCtl";
 	
 	
 
