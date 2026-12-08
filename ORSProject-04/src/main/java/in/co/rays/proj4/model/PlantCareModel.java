@@ -86,19 +86,19 @@ public class PlantCareModel extends BaseModel<PlantCareBean> {
 				sql.append(" and id =" + bean.getId());
 			}
 			if (bean.getPlantName() != null && bean.getPlantName().length() > 0) {
-				sql.append(" and plantName like '" + bean.getPlantName() + "%'");
+				sql.append(" and plant_name like '" + bean.getPlantName() + "%'");
 			}
 			if (bean.getPlantType() != null && bean.getPlantType().length() > 0) {
-				sql.append(" and plantType like '" + bean.getPlantType() + "%'");
+				sql.append(" and plant_type like '" + bean.getPlantType() + "%'");
 			}
 			if (bean.getWateringinterval() > 0) {
 				sql.append(" and wateringinterval = " + bean.getWateringinterval());
 			}
 			if (bean.getSunlightRequirement() != null && bean.getSunlightRequirement().length() > 0) {
-				sql.append(" and sunlightRequirement like '" + bean.getSunlightRequirement() + "%'");
+				sql.append(" and sunlight_requirement like '" + bean.getSunlightRequirement() + "%'");
 			}
 			if (bean.getPurchaseDate() != null) {
-				sql.append(" and purchaseDate like '" + new java.sql.Date(bean.getPurchaseDate().getTime()) + "%'");
+				sql.append(" and purchase_date like '" + new java.sql.Date(bean.getPurchaseDate().getTime()) + "%'");
 			}
 			if (bean.getCreatedBy() != null && bean.getCreatedBy().length() > 0) {
 				sql.append(" and created_by like'" + bean.getCreatedBy() + "'");

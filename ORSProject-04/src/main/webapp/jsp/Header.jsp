@@ -360,11 +360,11 @@ body {
 							</a></li>
 
 							<li><a class="dropdown-item"
-								href="<%=ORSView.ONLINE_SHOPPING_CTL%>"> <%=ms.get("header.addOnlineShopping")%>
+								href="<%=ORSView.ONLINE_SHOPPING_CTL%>">Add Online Shopping 
 							</a></li>
 
 							<li><a class="dropdown-item"
-								href="<%=ORSView.ONLINE_SHOPPING_LIST_CTL%>"> <%=ms.get("header.OnlineShoppingList")%>
+								href="<%=ORSView.ONLINE_SHOPPING_LIST_CTL%>"> Online Shopping List
 							</a></li>
 
 							<li><a class="dropdown-item"

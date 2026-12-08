@@ -1,7 +1,8 @@
+<%@page import="in.co.rays.proj4.controller.PlantCareCtl"%>
 <%@page import="java.util.Iterator"%>
 <%@page import="in.co.rays.proj4.bean.PlantCareBean"%>
 <%@ page language="java" contentType="text/html; charset=UTF-8"
-    pageEncoding="UTF-8"%>
+	pageEncoding="UTF-8"%>
 <!DOCTYPE html>
 <html>
 <head>
@@ -9,7 +10,7 @@
 <title>Insert title here</title>
 </head>
 <body>
-<%
+	<%
 	String succ = ServletUtility.getSuccessMessage(request);
 	String error = ServletUtility.getErrorMessage(request);
 	List<PlantCareBean> list = ServletUtility.getList(request);
@@ -24,8 +25,16 @@
 		<h1>Plant Care List</h1>
 		<h3 style="color: green"><%=succ%></h3>
 		<h3 style="color: red"><%=error%></h3>
-		
+
 		<form action="<%=ORSView.PLANT_CARE_LIST_CTL%>" method="post">
+			<table>
+				<tr>
+					<th>Plant Name</th>
+					<td><input type="text" name="plantName" value=""
+						placeholder="search by name"><input type="submit"
+						name="operation" value="<%=PlantCareCtl.OP_SEARCH%>"></td>
+				</tr>
+			</table>
 			<table border="10px" width="100%">
 				<tr style="background: skyblue">
 					<th><input type="checkbox"
@@ -52,14 +61,15 @@
 					<td><%=bean.getWateringinterval()%></td>
 					<td><%=bean.getSunlightRequirement()%></td>
 					<td><%=bean.getPurchaseDate()%></td>
-					<td><a href="<%=ORSView.PLANT_CARE_CTL + "?id=" + bean.getId()%>">Edit</a>
+					<td><a
+						href="<%=ORSView.PLANT_CARE_CTL + "?id=" + bean.getId()%>">Edit</a>
 				</tr>
 				<%
 				}
 				%>
 
 			</table>
-		<%@include file="ListFooter.jsp"%>
+			<%@include file="ListFooter.jsp"%>
 		</form>
 	</div>
 	<%@include file="Footer.jsp"%>
