@@ -53,10 +53,10 @@
         ServletUtility.getErrorMessage("location", request);
 
     String bankNameErrorMsg =
-        ServletUtility.getErrorMessage("bank_name", request);
+        ServletUtility.getErrorMessage("bankName", request);
 
     String cashAvailableErrorMsg =
-        ServletUtility.getErrorMessage("cash_available", request);
+        ServletUtility.getErrorMessage("cashAvailable", request);
 
     String statusErrorMsg =
         ServletUtility.getErrorMessage("status", request);
@@ -207,7 +207,7 @@
 
                                     </label>
 
-                                    <input type="text" name="bank_name"
+                                    <input type="text" name="bankName"
                                         placeholder="Enter your bank name"
                                         value="<%=DataUtility.getStringData(bean.getBankName())%>"
                                         class="form-control form-control-sm
@@ -246,7 +246,7 @@
 
                                     </label>
 
-                                    <input type="number" name="cash_available"
+                                    <input type="number" name="cashAvailable"
                                         placeholder="Enter available cash"
                                         value="<%=DataUtility.getStringData(bean.getCashAvailable())%>"
                                         class="form-control form-control-sm

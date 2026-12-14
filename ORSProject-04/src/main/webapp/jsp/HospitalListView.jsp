@@ -63,7 +63,8 @@
 				%>
 
 				<form action="<%=ORSView.HOSPITAL_LIST_CTL%>" method="post">
-
+                    
+                
 					<!-- Compact Search Box -->
 					<div
 						class="bg-white border border-primary rounded-3 p-3 shadow-sm mb-3">
@@ -73,7 +74,7 @@
 							<div class="col-12 col-md-6 col-lg-5 text-start">
 
 								<label class="form-label small fw-semibold text-primary mb-1">
-									Hospital Name </label> <input type="text" name="name" value=""
+									Name </label> <input type="text" name="name" value=""
 									class="form-control" placeholder="search by hospital name">
 
 							</div>

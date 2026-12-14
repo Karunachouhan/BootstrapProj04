@@ -316,6 +316,7 @@ public abstract class BaseCtl<B extends BaseBean, M extends BaseModel> extends H
 			log.debug("BaseCtl service method completed");
 		} catch (ApplicationException e) {
 			setDefaultField(request);
+			e.printStackTrace();
 			ServletUtility.setErrorMessage("database service is down", request);
 			ServletUtility.forward(getView(), request, response);
 		}

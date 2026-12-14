@@ -386,6 +386,19 @@ body {
 
 							<li><a class="dropdown-item"
 								href="<%=ORSView.PLANT_CARE_LIST_CTL%>">Plant Care List </a></li>
+								
+								<li><a class="dropdown-item"
+								href="<%=ORSView.PUBLIC_COMPLAINT_CTL%>">Add Public Complaint</a></li>
+
+							<li><a class="dropdown-item"
+								href="<%=ORSView.PUBLIC_COMPLAINT_LIST_CTL%>">Public Complaint List </a></li>
+								
+								<li><a class="dropdown-item"
+								href="<%=ORSView.VENDING_MACHINE_CTL%>">Add Vending Machine</a></li>
+
+							<li><a class="dropdown-item"
+								href="<%=ORSView.VENDING_MACHINE_LIST_CTL%>">Vending Machine List </a></li>
+								
 
 						</ul></li>
 

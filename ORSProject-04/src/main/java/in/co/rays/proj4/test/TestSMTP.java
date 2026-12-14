@@ -23,7 +23,7 @@ public class TestSMTP {
 		map.put("password", "chinmay123");
 
 		msg.setTo(map.get("login"));
-		msg.setSubject("User Rgistration Information");
+		msg.setSubject("User Registration Information");
 		msg.setMessage(EmailBuilder.getUserRegistrationMessage(map));
 		msg.setMessageType(EmailMessage.HTML_MSG);
 

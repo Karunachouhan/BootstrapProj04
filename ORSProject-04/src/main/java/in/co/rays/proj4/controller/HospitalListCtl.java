@@ -31,7 +31,8 @@ public class HospitalListCtl extends BaseListCtl<HospitalBean, HospitalModel> {
 		log.debug("HospitalListCtl populateBean method started");
 
 		HospitalBean bean = new HospitalBean();
-
+        
+		bean.setId(DataUtility.getLong(request.getParameter("id")));
 		bean.setName(DataUtility.getString(request.getParameter("name")));
 		bean.setAge(DataUtility.getInt(request.getParameter("age")));
 		bean.setBloodGroup(DataUtility.getString(request.getParameter("bloodGroup")));

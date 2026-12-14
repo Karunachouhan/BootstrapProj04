@@ -215,8 +215,7 @@ public abstract class BaseModel<T extends BaseBean> {
 			sql.append(" limit " + pageNo + "," + pageSize);
 		}
 
-		log.debug("Search SQL query: " + sql.toString());
-
+		System.out.println("sql === " + sql.toString());
 		try {
 			conn = JDBCDataSource.getConnection();
 			PreparedStatement pstmt = conn.prepareStatement(sql.toString());
@@ -229,6 +228,9 @@ public abstract class BaseModel<T extends BaseBean> {
 				list.add(bean);
 			}
 
+			System.out.println("Table Name: " + getTable());
+			System.out.println("Total Records Fetched: " + list.size());
+
 			log.info("Search completed successfully. Total records found: " + list.size());
 
 			if (list.isEmpty()) {
@@ -237,6 +239,7 @@ public abstract class BaseModel<T extends BaseBean> {
 
 		} catch (Exception e) {
 			log.error("Error while searching records", e);
+			e.printStackTrace();
 			throw new ApplicationException("Exception: Exception in search method of BaseModel");
 
 		} finally {

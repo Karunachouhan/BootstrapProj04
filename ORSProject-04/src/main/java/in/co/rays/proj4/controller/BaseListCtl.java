@@ -50,6 +50,9 @@ public abstract class BaseListCtl<B extends BaseBean, M extends BaseModel> exten
 		log.debug("Searching records for page number: " + pageNo);
 
 		List<B> list = model.search(base, pageNo, pageSize);
+		
+		System.out.println("List Size = " + list.size());
+		
 		List<B> nextList = model.search(base, pageNo + 1, pageSize);
 
 		log.info("Records fetched successfully");

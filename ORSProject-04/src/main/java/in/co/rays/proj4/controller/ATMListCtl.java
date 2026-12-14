@@ -9,8 +9,7 @@ import jakarta.servlet.annotation.WebServlet;
 import jakarta.servlet.http.HttpServletRequest;
 
 /**
- * ATMListCtl handles requests related to displaying and searching
- * ATM records.
+ * ATMListCtl handles requests related to displaying and searching ATM records.
  * It populates the ATMBean and provides the ATMModel and list view.
  *
  * @author karunaChouhan
@@ -33,6 +32,7 @@ public class ATMListCtl extends BaseListCtl<ATMBean, ATMModel> {
 
 		ATMBean bean = new ATMBean();
 
+		bean.setId(DataUtility.getLong(request.getParameter("id")));
 		bean.setLocation(DataUtility.getString(request.getParameter("location")));
 		bean.setBankName(DataUtility.getString(request.getParameter("bank_name")));
 		bean.setCashAvailable(DataUtility.getDouble(request.getParameter("cash_available")));

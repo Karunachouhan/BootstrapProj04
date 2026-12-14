@@ -1,10 +1,9 @@
 package in.co.rays.proj4.controller;
 
 /**
- * ORSView interface contains constants for application context,
- * JSP view paths, controller URLs, and report file paths.
- * These constants are used for navigation between different
- * views and controllers in the ORS application.
+ * ORSView interface contains constants for application context, JSP view paths,
+ * controller URLs, and report file paths. These constants are used for
+ * navigation between different views and controllers in the ORS application.
  *
  * @author karunaChouhan
  */
@@ -27,7 +26,7 @@ public interface ORSView {
 
 	/** Path of the marksheet list view page. */
 	public String MARKSHEET_LIST_VIEW = PAGE_FOLDER + "/MarksheetListView.jsp";
-	
+
 	/** Path of the online shopping view page. */
 	public String ONLINE_SHOPPING_VIEW = PAGE_FOLDER + "/OnlineShoppingView.jsp";
 
@@ -123,21 +122,26 @@ public interface ORSView {
 
 	/** Path of the railway list view page. */
 	public String RAILWAY_LIST_VIEW = PAGE_FOLDER + "/RailwayListView.jsp";
-	
+
 	public String LOST_AND_FOUND_VIEW = PAGE_FOLDER + "/LostAndFoundView.jsp";
 
 	public String LOST_AND_FOUND_LIST_VIEW = PAGE_FOLDER + "/LostAndFoundListView.jsp";
-	
+
 	public String PET_ADOPTION_VIEW = PAGE_FOLDER + "/PetAdoptionView.jsp";
 
 	public String PET_ADOPTION_LIST_VIEW = PAGE_FOLDER + "/PetAdoptionListView.jsp";
-	
+
 	public String PLANT_CARE_VIEW = PAGE_FOLDER + "/PlantCareView.jsp";
 
 	public String PLANT_CARE_LIST_VIEW = PAGE_FOLDER + "/PlantCareListView.jsp";
-	
-	
-	
+
+	public String PUBLIC_COMPLAINT_VIEW = PAGE_FOLDER + "/PublicComplaintView.jsp";
+
+	public String PUBLIC_COMPLAINT_LIST_VIEW = PAGE_FOLDER + "/PublicComplaintListView.jsp";
+
+	public String VENDING_MACHINE_VIEW = PAGE_FOLDER + "/VendingMachineView.jsp";
+
+	public String VENDING_MACHINE_LIST_VIEW = PAGE_FOLDER + "/VendingMachineListView.jsp";
 
 	/** URL of the error controller. */
 	public String ERROR_CTL = "/ctl/MarksheetCtl";
@@ -147,7 +151,7 @@ public interface ORSView {
 
 	/** URL of the marksheet list controller. */
 	public String MARKSHEET_LIST_CTL = APP_CONTEXT + "/ctl/MarksheetListCtl";
-	
+
 	/** URL of the online shopping controller. */
 	public String ONLINE_SHOPPING_CTL = APP_CONTEXT + "/ctl/OnlineShoppingCtl";
 
@@ -255,20 +259,26 @@ public interface ORSView {
 
 	/** URL of the railway list controller. */
 	public String RAILWAY_LIST_CTL = APP_CONTEXT + "/ctl/RailwayListCtl";
-	
+
 	public String LOST_AND_FOUND_CTL = APP_CONTEXT + "/ctl/LostAndFoundCtl";
 
 	public String LOST_AND_FOUND_LIST_CTL = APP_CONTEXT + "/ctl/LostAndFoundListCtl";
-	
+
 	public String PET_ADOPTION_CTL = APP_CONTEXT + "/ctl/PetAdoptionCtl";
 
 	public String PET_ADOPTION_LIST_CTL = APP_CONTEXT + "/ctl/PetAdoptionListCtl";
-	
+
 	public String PLANT_CARE_CTL = APP_CONTEXT + "/ctl/PlantCareCtl";
 
 	public String PLANT_CARE_LIST_CTL = APP_CONTEXT + "/ctl/PlantCareListCtl";
-	
-	
+
+	public String PUBLIC_COMPLAINT_CTL = APP_CONTEXT + "/ctl/PublicComplaintCtl";
+
+	public String PUBLIC_COMPLAINT_LIST_CTL = APP_CONTEXT + "/ctl/PublicComplaintListCtl";
+
+	public String VENDING_MACHINE_CTL = APP_CONTEXT + "/ctl/VendingMachineCtl";
+
+	public String VENDING_MACHINE_LIST_CTL = APP_CONTEXT + "/ctl/VendingMachineListCtl";
 
 	/** URL of the student report controller. */
 	public String STUDENT_REPORT_CTL = APP_CONTEXT + "/ctl/StudentReportCtl";
@@ -293,6 +303,10 @@ public interface ORSView {
 
 	/** URL of the faculty report controller. */
 	public String FACULTY_REPORT_CTL = APP_CONTEXT + "/ctl/FacultyReportCtl";
+
+	public String PLANT_CARE_REPORT_CTL = APP_CONTEXT + "/ctl/PlantCareReportCtl";
+
+	public String PUBLIC_COMPLAINT_REPORT_CTL = APP_CONTEXT + "/ctl/PublicComplaintReportCtl";
 
 	/** URL of the product controller. */
 	public String PRODUCT_CTL = APP_CONTEXT + "/ctl/ProductCtl";
@@ -323,5 +337,9 @@ public interface ORSView {
 
 	/** Path of the faculty report JRXML file. */
 	public String FACULTY_REPORT_VIEW = "/reports/FacultyListReport.jrxml";
+
+	public String PLANT_CARE_REPORT_VIEW = "/reports/PlantCareListReport.jrxml";
+
+	public String PUBLIC_COMPLAINT_REPORT_VIEW = "/reports/PublicComplaintListReport.jrxml";
 
 }

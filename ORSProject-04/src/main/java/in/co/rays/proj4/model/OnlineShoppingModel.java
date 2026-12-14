@@ -74,6 +74,7 @@ public class OnlineShoppingModel extends BaseModel<OnlineShoppingBean> {
 			log.info("Product record inserted successfully. " + i + " row affected");
 		} catch (SQLException e) {
 			log.error("SQL Exception while inserting product record", e);
+			e.printStackTrace();
 			JDBCDataSource.trnRollBack(conn);
 		} finally {
 			log.debug("Closing database connection");
