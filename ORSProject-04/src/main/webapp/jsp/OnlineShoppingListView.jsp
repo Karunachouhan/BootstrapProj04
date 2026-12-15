@@ -5,8 +5,16 @@
 <!DOCTYPE html>
 <html>
 <head>
-<meta charset="UTF-8">
-<title>Insert title here</title>
+    <meta charset="UTF-8">
+    <title>Online Shopping List</title>
+
+    <style>
+        table th,
+        table td {
+            text-align: center;
+            vertical-align: middle;
+        }
+    </style>
 </head>
 <body>
 <%
@@ -21,7 +29,7 @@
 
 	<%@include file="Header.jsp"%>
 	<div align="center">
-		<h1>Pet Adoption List</h1>
+		<h1>Online Shopping List</h1>
 		<h3 style="color: green"><%=succ%></h3>
 		<h3 style="color: red"><%=error%></h3>
 		

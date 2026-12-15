@@ -1,0 +1,68 @@
+package in.co.rays.proj4.controller;
+
+import java.util.List;
+
+import in.co.rays.proj4.bean.RepairRequestBean;
+import in.co.rays.proj4.bean.VendingMachineBean;
+import in.co.rays.proj4.model.RepairRequestModel;
+import in.co.rays.proj4.model.VendingMachineModel;
+import in.co.rays.proj4.util.DataUtility;
+import in.co.rays.proj4.util.DataValidator;
+import jakarta.servlet.annotation.WebServlet;
+import jakarta.servlet.http.HttpServletRequest;
+@WebServlet("/ctl/RepairRequestCtl")
+public class RepairRequestCtl extends BaseCtl<RepairRequestBean, RepairRequestModel> {
+
+	@Override
+	protected boolean validate(HttpServletRequest request) {
+		boolean pass = true;
+		if (DataValidator.isNull(request.getParameter("deviceName"))) {
+			request.setAttribute("deviceName", "device name is required");
+			pass = false;
+		}
+		if (DataValidator.isNull(request.getParameter("deviceBrand"))) {
+			request.setAttribute("deviceBrand", "device brand is required");
+			pass = false;
+		}
+		if (DataValidator.isNull(request.getParameter("problemDescription"))) {
+			request.setAttribute("problemDescription", "problem description is required");
+			pass = false;
+		}
+		if (DataValidator.isNull(request.getParameter("repairCost"))) {
+			request.setAttribute("repairCost", "repair cost is required");
+			pass = false;
+		}
+		if (DataValidator.isNull(request.getParameter("repairStatus"))) {
+			request.setAttribute("repairStatus", "repair status is required");
+			pass = false;
+		}
+		return pass;
+	}
+
+	@Override
+	protected RepairRequestBean populateBean(HttpServletRequest request) {
+		RepairRequestBean bean = new RepairRequestBean();
+
+		bean.setId(DataUtility.getLong(request.getParameter("id")));
+		bean.setDeviceName(DataUtility.getString(request.getParameter("deviceName")));
+		bean.setDeviceBrand(DataUtility.getString(request.getParameter("deviceBrand")));
+		bean.setProblemDescription(DataUtility.getString(request.getParameter("problemDescription")));
+		bean.setRepairCost(DataUtility.getDouble(request.getParameter("repairCost")));
+		bean.setRepairStatus(DataUtility.getString(request.getParameter("repairStatus")));
+
+		populateDTO(bean, request);
+
+		return bean;
+	}
+
+	@Override
+	public RepairRequestModel getModel() {
+		return new RepairRequestModel();
+	}
+
+	@Override
+	public String getView() {
+		return ORSView.REPAIR_REQUEST_VIEW;
+	}
+
+}

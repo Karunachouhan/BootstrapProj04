@@ -64,8 +64,8 @@
 				%>
 
 			</table>
+			<%@include file="ListFooter.jsp"%>
 		</form>
-		<%@include file="ListFooter.jsp"%>
 	</div>
 	<%@include file="Footer.jsp"%>
 </body>

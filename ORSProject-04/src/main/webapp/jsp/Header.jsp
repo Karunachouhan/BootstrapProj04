@@ -399,6 +399,12 @@ body {
 							<li><a class="dropdown-item"
 								href="<%=ORSView.VENDING_MACHINE_LIST_CTL%>">Vending Machine List </a></li>
 								
+								<li><a class="dropdown-item"
+								href="<%=ORSView.REPAIR_REQUEST_CTL%>">Add Repair Request</a></li>
+
+							<li><a class="dropdown-item"
+								href="<%=ORSView.REPAIR_REQUEST_LIST_CTL%>">Repair Request List </a></li>
+								
 
 						</ul></li>
 

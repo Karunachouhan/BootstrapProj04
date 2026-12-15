@@ -142,6 +142,10 @@ public interface ORSView {
 	public String VENDING_MACHINE_VIEW = PAGE_FOLDER + "/VendingMachineView.jsp";
 
 	public String VENDING_MACHINE_LIST_VIEW = PAGE_FOLDER + "/VendingMachineListView.jsp";
+	
+	public String REPAIR_REQUEST_VIEW = PAGE_FOLDER + "/RepairRequestView.jsp";
+
+	public String REPAIR_REQUEST_LIST_VIEW = PAGE_FOLDER + "/RepairRequestListView.jsp";
 
 	/** URL of the error controller. */
 	public String ERROR_CTL = "/ctl/MarksheetCtl";
@@ -279,6 +283,10 @@ public interface ORSView {
 	public String VENDING_MACHINE_CTL = APP_CONTEXT + "/ctl/VendingMachineCtl";
 
 	public String VENDING_MACHINE_LIST_CTL = APP_CONTEXT + "/ctl/VendingMachineListCtl";
+	
+	public String REPAIR_REQUEST_CTL = APP_CONTEXT + "/ctl/RepairRequestCtl";
+	
+	public String REPAIR_REQUEST_LIST_CTL = APP_CONTEXT + "/ctl/RepairRequestListCtl";
 
 	/** URL of the student report controller. */
 	public String STUDENT_REPORT_CTL = APP_CONTEXT + "/ctl/StudentReportCtl";

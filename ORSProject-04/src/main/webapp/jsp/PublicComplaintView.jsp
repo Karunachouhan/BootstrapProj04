@@ -52,7 +52,7 @@
 					<th>Complaint Date<font color="red">*</font></th>
 					<td><input type="date" name="complaintDate"
 						placeholder="enter your complaint date"
-						value="<%=DataUtility.getStringData(bean.getComplaintDate())%>"></td>
+						value="<%=DataUtility.getDateString(bean.getComplaintDate())%>"></td>
 					<td style="color: red"><%=ServletUtility.getErrorMessage("complaintDate", request)%></td>
 				</tr>
 

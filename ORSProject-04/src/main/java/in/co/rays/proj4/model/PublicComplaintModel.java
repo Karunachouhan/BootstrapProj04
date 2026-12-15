@@ -5,6 +5,7 @@ import java.sql.PreparedStatement;
 import java.sql.SQLException;
 
 import in.co.rays.proj4.bean.PublicComplaintBean;
+import in.co.rays.proj4.bean.UserBean;
 import in.co.rays.proj4.exception.ApplicationException;
 import in.co.rays.proj4.exception.DuplicateRecordException;
 import in.co.rays.proj4.util.JDBCDataSource;
@@ -15,6 +16,11 @@ public class PublicComplaintModel extends BaseModel<PublicComplaintBean> {
 	public long add(PublicComplaintBean bean) throws ApplicationException, DuplicateRecordException {
 		Connection conn = null;
 		long pk = 0;
+
+		PublicComplaintBean existBean = findByComplaintCode(bean.getComplaintCode());
+		if (existBean != null) {
+			throw new DuplicateRecordException("record already exist");
+		}
 
 		try {
 			pk = nextPk();
@@ -49,6 +55,11 @@ public class PublicComplaintModel extends BaseModel<PublicComplaintBean> {
 	@Override
 	public void update(PublicComplaintBean bean) throws ApplicationException, DuplicateRecordException {
 		Connection conn = null;
+
+		PublicComplaintBean existBean = findByComplaintCode(bean.getComplaintCode());
+		if (existBean != null && existBean.getId() != bean.getId()) {
+			throw new DuplicateRecordException("record already exist");
+		}
 
 		try {
 			conn = JDBCDataSource.getConnection();
@@ -159,6 +170,12 @@ public class PublicComplaintModel extends BaseModel<PublicComplaintBean> {
 	@Override
 	public PublicComplaintBean getBean() {
 		return new PublicComplaintBean();
+	}
+
+	public PublicComplaintBean findByComplaintCode(String complaintCode) {
+
+		PublicComplaintBean bean = findByUniqueColumn("complaint_code", complaintCode);
+		return bean;
 	}
 
 }
