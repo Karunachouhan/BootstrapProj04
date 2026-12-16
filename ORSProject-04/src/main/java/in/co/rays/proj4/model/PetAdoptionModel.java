@@ -16,6 +16,11 @@ public class PetAdoptionModel extends BaseModel<PetAdoptionBean> {
 		Connection conn = null;
 		long pk = 0;
 
+		PetAdoptionBean existBean = findByPetType(bean.getPetType());
+		if (existBean != null) {
+			throw new DuplicateRecordException("pet type already exist");
+		}
+
 		try {
 			pk = nextPk();
 			conn = JDBCDataSource.getConnection();
@@ -51,6 +56,11 @@ public class PetAdoptionModel extends BaseModel<PetAdoptionBean> {
 	public void update(PetAdoptionBean bean) throws ApplicationException, DuplicateRecordException {
 		Connection conn = null;
 
+		PetAdoptionBean existBean = findByPetType(bean.getPetType());
+		if (existBean != null && existBean.getId() != bean.getId()) {
+			throw new DuplicateRecordException("pet type already exist");
+		}
+
 		try {
 			conn = JDBCDataSource.getConnection();
 			conn.setAutoCommit(false);
@@ -84,24 +94,24 @@ public class PetAdoptionModel extends BaseModel<PetAdoptionBean> {
 	@Override
 	public String getWhereClause(PetAdoptionBean bean) {
 		StringBuffer sql = new StringBuffer("");
-		
-		if(bean != null) {
-			if(bean.getId()>0) {
+
+		if (bean != null) {
+			if (bean.getId() > 0) {
 				sql.append(" and id = " + bean.getId());
 			}
-			if(bean.getPetName() != null && bean.getPetName().length()>0) {
+			if (bean.getPetName() != null && bean.getPetName().length() > 0) {
 				sql.append(" and petName like '" + bean.getPetName() + "%'");
 			}
-			if(bean.getPetType() != null && bean.getPetType().length()>0) {
+			if (bean.getPetType() != null && bean.getPetType().length() > 0) {
 				sql.append(" and petType like '" + bean.getPetType() + "%'");
 			}
-			if(bean.getBreed() != null && bean.getBreed().length()>0) {
+			if (bean.getBreed() != null && bean.getBreed().length() > 0) {
 				sql.append(" and breed like '" + bean.getBreed() + "%'");
 			}
-			if(bean.getAge() >0) {
+			if (bean.getAge() > 0) {
 				sql.append(" and age = " + bean.getAge());
 			}
-			if(bean.getAdoptionStatus() != null && bean.getAdoptionStatus().length()>0) {
+			if (bean.getAdoptionStatus() != null && bean.getAdoptionStatus().length() > 0) {
 				sql.append(" and adoptionStatus like '" + bean.getAdoptionStatus() + "%'");
 			}
 			if (bean.getCreatedBy() != null && bean.getCreatedBy().length() > 0) {
@@ -129,6 +139,11 @@ public class PetAdoptionModel extends BaseModel<PetAdoptionBean> {
 	@Override
 	public PetAdoptionBean getBean() {
 		return new PetAdoptionBean();
+	}
+
+	public PetAdoptionBean findByPetType(String petType) {
+		PetAdoptionBean bean = findByUniqueColumn("pet_type", petType);
+		return bean;
 	}
 
 }

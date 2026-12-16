@@ -19,7 +19,7 @@ import org.apache.log4j.Logger;
  * data, populates the UserBean, and provides the model and view required for
  * the profile page.
  *
- * @author Karuna
+ * @author karunaChouhan
  * 
  * @version 1.0
  */

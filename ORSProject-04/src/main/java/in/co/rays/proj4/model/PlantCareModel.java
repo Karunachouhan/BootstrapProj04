@@ -16,6 +16,11 @@ public class PlantCareModel extends BaseModel<PlantCareBean> {
 		Connection conn = null;
 		long pk = 0;
 
+		PlantCareBean existBean = findByPlantName(bean.getPlantName());
+		if (existBean != null) {
+			throw new DuplicateRecordException("plant name allready exist");
+		}
+
 		try {
 			pk = nextPk();
 			conn = JDBCDataSource.getConnection();
@@ -49,6 +54,11 @@ public class PlantCareModel extends BaseModel<PlantCareBean> {
 	@Override
 	public void update(PlantCareBean bean) throws ApplicationException, DuplicateRecordException {
 		Connection conn = null;
+
+		PlantCareBean existBean = findByPlantName(bean.getPlantName());
+		if (existBean != null && existBean.getId() != bean.getId()) {
+			throw new DuplicateRecordException("plant name allready exist");
+		}
 
 		try {
 			conn = JDBCDataSource.getConnection();
@@ -125,6 +135,11 @@ public class PlantCareModel extends BaseModel<PlantCareBean> {
 	@Override
 	public PlantCareBean getBean() {
 		return new PlantCareBean();
+	}
+
+	public PlantCareBean findByPlantName(String plantName) {
+		PlantCareBean bean = findByUniqueColumn("plant_name", plantName);
+		return bean;
 	}
 
 }

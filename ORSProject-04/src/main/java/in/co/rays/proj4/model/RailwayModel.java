@@ -38,6 +38,11 @@ public class RailwayModel extends BaseModel<RailwayBean> {
 
 		Connection conn = null;
 		long pk = 0;
+		
+		RailwayBean existBean = findByPassengerName(bean.getPassengerName());
+		if(existBean != null) {
+			throw new DuplicateRecordException("passenger name already exist");
+		}
 
 		try {
 			pk = nextPk();
@@ -87,6 +92,11 @@ public class RailwayModel extends BaseModel<RailwayBean> {
 		log.debug("RailwayModel update method started");
 
 		Connection conn = null;
+		
+		RailwayBean existBean = findByPassengerName(bean.getPassengerName());
+		if(existBean != null && existBean.getId() != bean.getId()) {
+			throw new DuplicateRecordException("passenger name already exist");
+		}
 
 		try {
 			conn = JDBCDataSource.getConnection();
@@ -190,6 +200,11 @@ public class RailwayModel extends BaseModel<RailwayBean> {
 	public RailwayBean getBean() {
 		log.debug("RailwayModel getBean method called");
 		return new RailwayBean();
+	}
+	
+	public RailwayBean findByPassengerName(String passengerName) {
+		RailwayBean bean = findByUniqueColumn("passenger_name", passengerName);
+		return bean;
 	}
 
 }

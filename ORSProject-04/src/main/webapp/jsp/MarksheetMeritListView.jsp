@@ -101,7 +101,7 @@
 								
 								<td><%=bean.getRollNo()%></td>
 
-								<td class="fw-semibold"><%=bean.getName()%></td>
+								<td class="fw-semib0old"><%=bean.getName()%></td>
 
 								<td><%=bean.getPhysics()%></td>
 

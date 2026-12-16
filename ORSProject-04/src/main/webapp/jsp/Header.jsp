@@ -360,12 +360,12 @@ body {
 							</a></li>
 
 							<li><a class="dropdown-item"
-								href="<%=ORSView.ONLINE_SHOPPING_CTL%>">Add Online Shopping 
+								href="<%=ORSView.ONLINE_SHOPPING_CTL%>">Add Online Shopping
 							</a></li>
 
 							<li><a class="dropdown-item"
-								href="<%=ORSView.ONLINE_SHOPPING_LIST_CTL%>"> Online Shopping List
-							</a></li>
+								href="<%=ORSView.ONLINE_SHOPPING_LIST_CTL%>"> Online
+									Shopping List </a></li>
 
 							<li><a class="dropdown-item"
 								href="<%=ORSView.LOST_AND_FOUND_CTL%>"> Add Lost and Found </a></li>
@@ -386,25 +386,29 @@ body {
 
 							<li><a class="dropdown-item"
 								href="<%=ORSView.PLANT_CARE_LIST_CTL%>">Plant Care List </a></li>
-								
-								<li><a class="dropdown-item"
-								href="<%=ORSView.PUBLIC_COMPLAINT_CTL%>">Add Public Complaint</a></li>
 
 							<li><a class="dropdown-item"
-								href="<%=ORSView.PUBLIC_COMPLAINT_LIST_CTL%>">Public Complaint List </a></li>
-								
-								<li><a class="dropdown-item"
+								href="<%=ORSView.PUBLIC_COMPLAINT_CTL%>">Add Public
+									Complaint</a></li>
+
+							<li><a class="dropdown-item"
+								href="<%=ORSView.PUBLIC_COMPLAINT_LIST_CTL%>">Public
+									Complaint List </a></li>
+
+							<li><a class="dropdown-item"
 								href="<%=ORSView.VENDING_MACHINE_CTL%>">Add Vending Machine</a></li>
 
 							<li><a class="dropdown-item"
-								href="<%=ORSView.VENDING_MACHINE_LIST_CTL%>">Vending Machine List </a></li>
-								
-								<li><a class="dropdown-item"
+								href="<%=ORSView.VENDING_MACHINE_LIST_CTL%>">Vending Machine
+									List </a></li>
+
+							<li><a class="dropdown-item"
 								href="<%=ORSView.REPAIR_REQUEST_CTL%>">Add Repair Request</a></li>
 
 							<li><a class="dropdown-item"
-								href="<%=ORSView.REPAIR_REQUEST_LIST_CTL%>">Repair Request List </a></li>
-								
+								href="<%=ORSView.REPAIR_REQUEST_LIST_CTL%>">Repair Request
+									List </a></li>
+
 
 						</ul></li>
 
