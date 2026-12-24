@@ -10,9 +10,9 @@ import jakarta.servlet.annotation.WebServlet;
 import jakarta.servlet.http.HttpServletRequest;
 
 /**
- * Controller class for handling railway information.
- * It validates railway details, populates the RailwayBean,
- * and provides the model and view for the railway form.
+ * Controller class for handling railway information. It validates railway
+ * details, populates the RailwayBean, and provides the model and view for the
+ * railway form.
  *
  * @author karunaChouhan
  */
@@ -38,15 +38,24 @@ public class RailwayCtl extends BaseCtl<RailwayBean, RailwayModel> {
 			log.warn("Passenger name is missing");
 			request.setAttribute("passengerName", "Passenger Name is required");
 			pass = false;
+		} else if (!DataValidator.isName(request.getParameter("passengerName"))) {
+			request.setAttribute("passengerName", "Passenger name must contain alphabet");
+			pass = false;
 		}
 		if (DataValidator.isNull(request.getParameter("trainNo"))) {
 			log.warn("Train number is missing");
 			request.setAttribute("trainNo", "Train number is required");
 			pass = false;
+		} else if (!DataValidator.isInteger(request.getParameter("trainNo"))) {
+			request.setAttribute("trainNo", "Train number must contain number");
+			pass = false;
 		}
 		if (DataValidator.isNull(request.getParameter("seatNo"))) {
 			log.warn("Seat number is missing");
 			request.setAttribute("seatNo", "Seat number is required");
+			pass = false;
+		} else if (!DataValidator.isInteger(request.getParameter("seatNo"))) {
+			request.setAttribute("seatNo", "seat no must contain number");
 			pass = false;
 		}
 		if (DataValidator.isNull(request.getParameter("journeyDate"))) {

@@ -409,6 +409,13 @@ body {
 								href="<%=ORSView.REPAIR_REQUEST_LIST_CTL%>">Repair Request
 									List </a></li>
 
+							<li><a class="dropdown-item"
+								href="<%=ORSView.BILL_BOARD_CTL%>">Add Bill Board</a></li>
+
+							<li><a class="dropdown-item"
+								href="<%=ORSView.BILL_BOARD_LIST_CTL%>">Bill Board List </a></li>
+
+
 
 						</ul></li>
 

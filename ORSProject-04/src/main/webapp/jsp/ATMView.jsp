@@ -246,7 +246,7 @@
 
                                     </label>
 
-                                    <input type="number" name="cashAvailable"
+                                    <input type="text" name="cashAvailable"
                                         placeholder="Enter available cash"
                                         value="<%=DataUtility.getStringData(bean.getCashAvailable())%>"
                                         class="form-control form-control-sm

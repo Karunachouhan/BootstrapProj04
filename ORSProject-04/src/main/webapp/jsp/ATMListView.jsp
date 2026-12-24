@@ -17,7 +17,7 @@
 	<%
 	String succ = ServletUtility.getSuccessMessage(request);
 	String error = ServletUtility.getErrorMessage(request);
-	List<ATMBean> list = ServletUtility.getList(request);
+	List<ATMBean> list = ServletUtility.getList(request); 
 	int pageNo = ServletUtility.getPageNo(request);
 	int pageSize = ServletUtility.getPageSize(request);
 	int index = (pageNo - 1) * pageSize + 1;

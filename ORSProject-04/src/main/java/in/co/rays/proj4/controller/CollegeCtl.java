@@ -37,6 +37,9 @@ public class CollegeCtl extends BaseCtl<CollegeBean, CollegeModel> {
 			request.setAttribute("name", "college name is required");
 			log.warn("College name is required");
 			pass = false;
+		}else if(!DataValidator.isName(request.getParameter("name"))) {
+			request.setAttribute("name", "college name should contain alphabets");
+			pass = false;
 		}
 		if (DataValidator.isNull(request.getParameter("address"))) {
 			request.setAttribute("address", "address is required");
@@ -47,15 +50,24 @@ public class CollegeCtl extends BaseCtl<CollegeBean, CollegeModel> {
 			request.setAttribute("state", "state is required");
 			log.warn("College state is required");
 			pass = false;
+		}else if(!DataValidator.isName(request.getParameter("state"))) {
+			request.setAttribute("state", "state should contain alphabets");
+			pass = false;
 		}
 		if (DataValidator.isNull(request.getParameter("city"))) {
 			request.setAttribute("city", "city is required");
 			log.warn("College city is required");
 			pass = false;
+		}else if(!DataValidator.isName(request.getParameter("city"))) {
+			request.setAttribute("city", "city should contain alphabets");
+			pass = false;
 		}
 		if (DataValidator.isNull(request.getParameter("phoneNo"))) {
 			request.setAttribute("phoneNo", "phone no is required");
 			log.warn("College phone number is required");
+			pass = false;
+		}else if(!DataValidator.isPhoneNo(request.getParameter("phoneNo"))) {
+			request.setAttribute("phoneNo", "must be in phone number format");
 			pass = false;
 		}
 

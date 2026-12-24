@@ -85,7 +85,7 @@
                                     Roll No.
                                 </label>
 
-                                <input type="number" name="rollNo"
+                                <input type="text" name="rollNo"
                                     class="form-control"
                                     placeholder="search by roll no" value="">
 

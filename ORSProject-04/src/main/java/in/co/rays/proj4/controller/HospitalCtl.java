@@ -37,10 +37,16 @@ public class HospitalCtl extends BaseCtl<HospitalBean, HospitalModel>{
 			request.setAttribute("name", "name is required");
 			log.warn("Hospital name is required");
 			pass = false;
+		}else if (!DataValidator.isName(request.getParameter("name"))) {
+			request.setAttribute("name", "name must contain alphabets");
+			pass = false;
 		}
 		if(DataValidator.isNull(request.getParameter("age"))) {
 			request.setAttribute("age", "age is required");
 			log.warn("Hospital age is required");
+			pass = false;
+		}else if(!DataValidator.isAge(request.getParameter("age"))) {
+			request.setAttribute("age", "age must greater then 18");
 			pass = false;
 		}
 		if(DataValidator.isNull(request.getParameter("bloodGroup"))) {
@@ -51,6 +57,9 @@ public class HospitalCtl extends BaseCtl<HospitalBean, HospitalModel>{
 		if(DataValidator.isNull(request.getParameter("disease"))) {
 			request.setAttribute("disease", "disease is required");
 			log.warn("Disease is required");
+			pass = false;
+		}else if (!DataValidator.isName(request.getParameter("disease"))) {
+			request.setAttribute("disease", "disease must contain alphabets");
 			pass = false;
 		}
 

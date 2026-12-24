@@ -68,25 +68,40 @@ public class StudentCtl extends BaseCtl<StudentBean, StudentModel> {
 			log.warn("Student first name is missing");
 			request.setAttribute("firstName", "first name is required");
 			pass = false;
+		} else if (!DataValidator.isName(request.getParameter("firstName"))) {
+			request.setAttribute("firstName", "first name must contain alphabets");
+			pass = false;
 		}
 		if (DataValidator.isNull(request.getParameter("lastName"))) {
 			log.warn("Student last name is missing");
 			request.setAttribute("lastName", "last name is required");
+			pass = false;
+		} else if (!DataValidator.isName(request.getParameter("lastName"))) {
+			request.setAttribute("lastName", "last name must contain alphabets");
 			pass = false;
 		}
 		if (DataValidator.isNull(request.getParameter("dateOfBirth"))) {
 			log.warn("Student date of birth is missing");
 			request.setAttribute("dateOfBirth", "dateOfBirth is required");
 			pass = false;
+		} else if (!DataValidator.isDate(request.getParameter("dateOfBirth"))) {
+			request.setAttribute("dateOfBirth", "invalid date of birth");
+			pass = false;
 		}
 		if (DataValidator.isNull(request.getParameter("mobileNo"))) {
 			log.warn("Student mobile number is missing");
 			request.setAttribute("mobileNo", "mobile no is required");
 			pass = false;
+		} else if (!DataValidator.isMobileNo(request.getParameter("mobileNo"))) {
+			request.setAttribute("mobileNo", "invalid mobile number");
+			pass = false;
 		}
 		if (DataValidator.isNull(request.getParameter("email"))) {
 			log.warn("Student email is missing");
 			request.setAttribute("email", "email is required");
+			pass = false;
+		} else if (!DataValidator.isEmail(request.getParameter("email"))) {
+			request.setAttribute("email", "invalid email");
 			pass = false;
 		}
 

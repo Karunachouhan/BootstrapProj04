@@ -146,6 +146,10 @@ public interface ORSView {
 	public String REPAIR_REQUEST_VIEW = PAGE_FOLDER + "/RepairRequestView.jsp";
 
 	public String REPAIR_REQUEST_LIST_VIEW = PAGE_FOLDER + "/RepairRequestListView.jsp";
+	
+	public String BILL_BOARD_VIEW = PAGE_FOLDER + "/BillboardView.jsp";
+	
+	public String BILL_BOARD_LIST_VIEW = PAGE_FOLDER + "/BillboardListView.jsp";
 
 	/** URL of the error controller. */
 	public String ERROR_CTL = "/ctl/MarksheetCtl";
@@ -263,6 +267,10 @@ public interface ORSView {
 
 	/** URL of the railway list controller. */
 	public String RAILWAY_LIST_CTL = APP_CONTEXT + "/ctl/RailwayListCtl";
+	
+	public String BILL_BOARD_CTL = APP_CONTEXT + "/ctl/BillboardCtl";
+	
+	public String BILL_BOARD_LIST_CTL = APP_CONTEXT + "/ctl/BillboardListCtl";
 
 	public String LOST_AND_FOUND_CTL = APP_CONTEXT + "/ctl/LostAndFoundCtl";
 

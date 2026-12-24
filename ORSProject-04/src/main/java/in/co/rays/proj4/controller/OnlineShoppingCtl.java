@@ -10,9 +10,9 @@ import jakarta.servlet.annotation.WebServlet;
 import jakarta.servlet.http.HttpServletRequest;
 
 /**
- * OnlineShoppingCtl handles online shopping product operations.
- * It validates product details, populates the OnlineShoppingBean,
- * and provides the model and view for the online shopping form.
+ * OnlineShoppingCtl handles online shopping product operations. It validates
+ * product details, populates the OnlineShoppingBean, and provides the model and
+ * view for the online shopping form.
  *
  * @author karunaChouhan
  * @version 1.0
@@ -23,8 +23,8 @@ public class OnlineShoppingCtl extends BaseCtl<OnlineShoppingBean, OnlineShoppin
 	private static Logger log = Logger.getLogger(OnlineShoppingCtl.class);
 
 	/**
-	 * Validates the product details received from the HTTP request.
-	 * Checks whether product name, price, category, and stock are provided.
+	 * Validates the product details received from the HTTP request. Checks whether
+	 * product name, price, category, and stock are provided.
 	 *
 	 * @param request HttpServletRequest containing product details
 	 * @return true if validation passes, otherwise false
@@ -40,20 +40,33 @@ public class OnlineShoppingCtl extends BaseCtl<OnlineShoppingBean, OnlineShoppin
 			request.setAttribute("name", "product name is required");
 			log.warn("Product name is missing");
 			pass = false;
+		} else if (!DataValidator.isName(request.getParameter("name"))) {
+			request.setAttribute("name", "product name must contain alphabets");
+			pass = false;
 		}
 		if (DataValidator.isNull(request.getParameter("price"))) {
 			request.setAttribute("price", "price is required");
 			log.warn("Product price is missing");
 			pass = false;
+		} else if (!DataValidator.isDouble(request.getParameter("price"))) {
+			request.setAttribute("price", "invalid price");
+			pass = false;
 		}
 		if (DataValidator.isNull(request.getParameter("category"))) {
-			 request.setAttribute("category", "category is required");
-			 log.warn("Product category is missing");
-			 pass = false;
+			request.setAttribute("category", "category is required");
+			log.warn("Product category is missing");
+			pass = false;
+		} else if (!DataValidator.isName(request.getParameter("category"))) {
+			request.setAttribute("category", "category must contain alphabets");
+			pass = false;
 		}
 		if (DataValidator.isNull(request.getParameter("stock"))) {
 			request.setAttribute("stock", "stock is required");
 			log.warn("Product stock is missing");
+			pass = false;
+		} else if (!DataValidator.isInteger(request.getParameter("stock"))) {
+			request.setAttribute("stock", "stock must contain numbers");
+			pass = false;
 		}
 
 		if (pass) {
@@ -68,8 +81,8 @@ public class OnlineShoppingCtl extends BaseCtl<OnlineShoppingBean, OnlineShoppin
 	}
 
 	/**
-	 * Populates the OnlineShoppingBean with product details
-	 * received from the HTTP request.
+	 * Populates the OnlineShoppingBean with product details received from the HTTP
+	 * request.
 	 *
 	 * @param request HttpServletRequest containing product details
 	 * @return populated OnlineShoppingBean object

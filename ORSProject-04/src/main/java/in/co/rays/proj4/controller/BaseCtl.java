@@ -303,8 +303,8 @@ public abstract class BaseCtl<B extends BaseBean, M extends BaseModel> extends H
 
 				log.warn("Request validation failed");
 
-				// BaseBean bean = populateBean(request);
-				// ServletUtility.setBean(bean, request);
+				BaseBean bean = populateBean(request);
+				ServletUtility.setBean(bean, request);
 
 				ServletUtility.forward(getView(), request, response);
 				log.debug("Request forwarded because validation failed");
@@ -360,7 +360,7 @@ public abstract class BaseCtl<B extends BaseBean, M extends BaseModel> extends H
 
 		return messageSource;
 	}
-	
+
 	public void setDefaultField(HttpServletRequest request) {
 		ServletUtility.setPageNo(1, request);
 		ServletUtility.setPageSize(5, request);

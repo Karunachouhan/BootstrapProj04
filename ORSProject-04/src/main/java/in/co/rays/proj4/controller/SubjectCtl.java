@@ -63,6 +63,9 @@ public class SubjectCtl extends BaseCtl<SubjectBean, SubjectModel> {
 			log.warn("Subject description is missing");
 			request.setAttribute("description", "description is required");
 			pass = false;
+		}else if (!DataValidator.isName(request.getParameter("description"))) {
+			request.setAttribute("description", "description must contain alphabet");
+			pass = false;
 		}
 
 		if (DataValidator.isNull(request.getParameter("courseId"))) {

@@ -195,7 +195,7 @@ select {
 
                                     </label>
 
-                                    <input type="number" name="rollNo"
+                                    <input type="text" name="rollNo"
                                         placeholder="Enter your roll number"
                                         value="<%=DataUtility.getStringData(bean.getRollNo())%>"
                                         class="form-control form-control-sm
@@ -271,7 +271,7 @@ select {
 
                                     </label>
 
-                                    <input type="number" name="physics"
+                                    <input type="text" name="physics"
                                         placeholder="Enter Physics marks"
                                         value="<%=DataUtility.getStringData(bean.getPhysics())%>"
                                         class="form-control form-control-sm
@@ -310,7 +310,7 @@ select {
 
                                     </label>
 
-                                    <input type="number" name="chemistry"
+                                    <input type="text" name="chemistry"
                                         placeholder="Enter Chemistry marks"
                                         value="<%=DataUtility.getStringData(bean.getChemistry())%>"
                                         class="form-control form-control-sm
@@ -349,7 +349,7 @@ select {
 
                                     </label>
 
-                                    <input type="number" name="maths"
+                                    <input type="text" name="maths"
                                         placeholder="Enter Maths marks"
                                         value="<%=DataUtility.getStringData(bean.getMaths())%>"
                                         class="form-control form-control-sm

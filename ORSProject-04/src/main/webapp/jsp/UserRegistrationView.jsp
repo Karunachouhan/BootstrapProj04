@@ -386,8 +386,8 @@ select {
 
 										<span class="text-danger">*</span>
 
-									</label> <input type="text" name="dob"
-										value="<%=DataUtility.getStringData(bean.getDob())%>"
+									</label> <input type="date" name="dob"
+										value="<%=DataUtility.getDateString(bean.getDob())%>"
 										placeholder="Enter your date of birth"
 										class="form-control form-control-sm
                                         <%=dobErrorMsg != null && !dobErrorMsg.trim().equals("") ? "is-invalid" : ""%>">

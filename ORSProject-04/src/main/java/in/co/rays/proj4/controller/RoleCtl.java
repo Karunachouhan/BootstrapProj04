@@ -40,11 +40,17 @@ public class RoleCtl extends BaseCtl<RoleBean, RoleModel> {
 			log.warn("Role name is missing");
 			request.setAttribute("name", "role name is required");
 			pass = false;
+		}else if (!DataValidator.isName(request.getParameter("name"))) {
+			request.setAttribute("name", "name must contain alphabet");
+			pass = false;
 		}
 
 		if (DataValidator.isNull(request.getParameter("description"))) {
 			log.warn("Role description is missing");
 			request.setAttribute("description", "description is required");
+			pass = false;
+		}else if (!DataValidator.isName(request.getParameter("description"))) {
+			request.setAttribute("description", "description must contain alphabets");
 			pass = false;
 		}
 

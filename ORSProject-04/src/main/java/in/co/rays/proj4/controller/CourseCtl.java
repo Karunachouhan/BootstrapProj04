@@ -10,8 +10,8 @@ import jakarta.servlet.annotation.WebServlet;
 import jakarta.servlet.http.HttpServletRequest;
 
 /**
- * CourseCtl is a controller that handles course-related operations
- * such as validation, populating course data, and managing the course view.
+ * CourseCtl is a controller that handles course-related operations such as
+ * validation, populating course data, and managing the course view.
  *
  * @author karunaChouhan
  */
@@ -21,8 +21,8 @@ public class CourseCtl extends BaseCtl<CourseBean, CourseModel> {
 	private static Logger log = Logger.getLogger(CourseCtl.class);
 
 	/**
-	 * Validates the course details received from the request.
-	 * Checks whether name, description, and duration are provided.
+	 * Validates the course details received from the request. Checks whether name,
+	 * description, and duration are provided.
 	 *
 	 * @param request HttpServletRequest containing course details
 	 * @return true if all required fields are valid, otherwise false
@@ -34,18 +34,27 @@ public class CourseCtl extends BaseCtl<CourseBean, CourseModel> {
 		Boolean pass = true;
 
 		if (DataValidator.isNull(request.getParameter("name"))) {
-			request.setAttribute("name", "Name is required");
+			request.setAttribute("name", "course name is required");
 			log.warn("Course name is required");
+			pass = false;
+		} else if (!DataValidator.isName(request.getParameter("name"))) {
+			request.setAttribute("name", "course name must contain alphabets");
 			pass = false;
 		}
 		if (DataValidator.isNull(request.getParameter("description"))) {
 			request.setAttribute("description", "Description is required");
 			log.warn("Course description is required");
 			pass = false;
+		} else if (!DataValidator.isName(request.getParameter("description"))) {
+			request.setAttribute("description", "description must contain alphabets");
+			pass = false;
 		}
 		if (DataValidator.isNull(request.getParameter("duration"))) {
 			request.setAttribute("duration", "Duration is required");
 			log.warn("Course duration is required");
+			pass = false;
+		}else if (!DataValidator.isName(request.getParameter("duration"))) {
+			request.setAttribute("duration", "duration must contain alphabets");
 			pass = false;
 		}
 
@@ -60,8 +69,8 @@ public class CourseCtl extends BaseCtl<CourseBean, CourseModel> {
 	}
 
 	/**
-	 * Populates the CourseBean object with course details
-	 * received from the HTTP request.
+	 * Populates the CourseBean object with course details received from the HTTP
+	 * request.
 	 *
 	 * @param request HttpServletRequest containing course details
 	 * @return populated CourseBean object

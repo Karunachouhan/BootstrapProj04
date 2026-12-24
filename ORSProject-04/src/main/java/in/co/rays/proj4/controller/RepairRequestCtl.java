@@ -1,11 +1,8 @@
 package in.co.rays.proj4.controller;
 
-import java.util.List;
 
 import in.co.rays.proj4.bean.RepairRequestBean;
-import in.co.rays.proj4.bean.VendingMachineBean;
 import in.co.rays.proj4.model.RepairRequestModel;
-import in.co.rays.proj4.model.VendingMachineModel;
 import in.co.rays.proj4.util.DataUtility;
 import in.co.rays.proj4.util.DataValidator;
 import jakarta.servlet.annotation.WebServlet;
@@ -19,6 +16,9 @@ public class RepairRequestCtl extends BaseCtl<RepairRequestBean, RepairRequestMo
 		if (DataValidator.isNull(request.getParameter("deviceName"))) {
 			request.setAttribute("deviceName", "device name is required");
 			pass = false;
+		}else if (!DataValidator.isName(request.getParameter("deviceName"))) {
+			request.setAttribute("deviceName", "deviceName must contain alphabet");
+			pass = false;
 		}
 		if (DataValidator.isNull(request.getParameter("deviceBrand"))) {
 			request.setAttribute("deviceBrand", "device brand is required");
@@ -27,13 +27,22 @@ public class RepairRequestCtl extends BaseCtl<RepairRequestBean, RepairRequestMo
 		if (DataValidator.isNull(request.getParameter("problemDescription"))) {
 			request.setAttribute("problemDescription", "problem description is required");
 			pass = false;
+		}else if (!DataValidator.isName(request.getParameter("problemDescription"))) {
+			request.setAttribute("problemDescription", "problem description must contain alphabet");
+			pass = false;
 		}
 		if (DataValidator.isNull(request.getParameter("repairCost"))) {
 			request.setAttribute("repairCost", "repair cost is required");
 			pass = false;
+		}else if (!DataValidator.isDouble(request.getParameter("repairCost"))) {
+			request.setAttribute("repairCost", "repair cost is invalid");
+			pass= false;
 		}
 		if (DataValidator.isNull(request.getParameter("repairStatus"))) {
 			request.setAttribute("repairStatus", "repair status is required");
+			pass = false;
+		}else if (!DataValidator.isName(request.getParameter("repairStatus"))) {
+			request.setAttribute("repairStatus", "repair status must contain alphabet");
 			pass = false;
 		}
 		return pass;

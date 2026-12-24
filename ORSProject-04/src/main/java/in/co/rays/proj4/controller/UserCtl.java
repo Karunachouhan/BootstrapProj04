@@ -45,20 +45,32 @@ public class UserCtl extends BaseCtl<UserBean, UserModel> {
 			log.warn("First name is missing");
 			request.setAttribute("firstName", "first name is required");
 			pass = false;
+		}else if (!DataValidator.isName(request.getParameter("firstName"))) {
+			request.setAttribute("firstName", "first name must contain alphabets");
+			pass = false;
 		}
 		if (DataValidator.isNull(request.getParameter("lastName"))) {
 			log.warn("Last name is missing");
 			request.setAttribute("lastName", "last name is required");
+			pass = false;
+		}else if (!DataValidator.isName(request.getParameter("lastName"))) {
+			request.setAttribute("lastName", "last name must contain alphabets");
 			pass = false;
 		}
 		if (DataValidator.isNull(request.getParameter("login"))) {
 			log.warn("Login is missing");
 			request.setAttribute("login", "login is required");
 			pass = false;
+		}else if (!DataValidator.isEmail(request.getParameter("login"))) {
+			request.setAttribute("login", "invalid login ");
+			pass = false;
 		}
 		if (DataValidator.isNull(request.getParameter("password"))) {
 			log.warn("Password is missing");
 			request.setAttribute("password", "password is required");
+			pass = false;
+		}else if (!DataValidator.isPassword(request.getParameter("password"))) {
+			request.setAttribute("login", "invalid password ");
 			pass = false;
 		}
 		if (DataValidator.isNull(request.getParameter("gender"))) {
@@ -69,6 +81,9 @@ public class UserCtl extends BaseCtl<UserBean, UserModel> {
 		if (DataValidator.isNull(request.getParameter("dob"))) {
 			log.warn("Date of birth is missing");
 			request.setAttribute("dob", "dob is required");
+			pass = false;
+		}else if (!DataValidator.isDate(request.getParameter("dob"))) {
+			request.setAttribute("dob", "invalid dob");
 			pass = false;
 		}
 		if (DataValidator.isNull(request.getParameter("roleId"))) {

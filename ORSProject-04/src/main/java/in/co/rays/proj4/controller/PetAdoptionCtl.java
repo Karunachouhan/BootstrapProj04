@@ -6,9 +6,10 @@ import in.co.rays.proj4.util.DataUtility;
 import in.co.rays.proj4.util.DataValidator;
 import jakarta.servlet.annotation.WebServlet;
 import jakarta.servlet.http.HttpServletRequest;
+
 @WebServlet("/ctl/PetAdoptionCtl")
 public class PetAdoptionCtl extends BaseCtl<PetAdoptionBean, PetAdoptionModel> {
-	
+
 	@Override
 	protected boolean validate(HttpServletRequest request) {
 		boolean pass = true;
@@ -16,38 +17,53 @@ public class PetAdoptionCtl extends BaseCtl<PetAdoptionBean, PetAdoptionModel> {
 		if (DataValidator.isNull(request.getParameter("petName"))) {
 			request.setAttribute("petName", "pet name is required");
 			pass = false;
+		} else if (!DataValidator.isName(request.getParameter("petName"))) {
+			request.setAttribute("petName", "pet name must contain alphabets");
+			pass = false;
 		}
-		if(DataValidator.isNull(request.getParameter("petType"))) {
+		if (DataValidator.isNull(request.getParameter("petType"))) {
 			request.setAttribute("petType", "pet type is required");
 			pass = false;
+		} else if (!DataValidator.isName(request.getParameter("petType"))) {
+			request.setAttribute("petType", "pet type must containe alphabets");
+			pass = false;
 		}
-		if(DataValidator.isNull(request.getParameter("breed"))) {
+		if (DataValidator.isNull(request.getParameter("breed"))) {
 			request.setAttribute("breed", "breed is required");
 			pass = false;
+		} else if (!DataValidator.isName(request.getParameter("breed"))) {
+			request.setAttribute("breed", "breed must contain alphabet");
+			pass = false;
 		}
-		if(DataValidator.isNull(request.getParameter("age"))) {
+		if (DataValidator.isNull(request.getParameter("age"))) {
 			request.setAttribute("age", "age is required");
 			pass = false;
-		}
-		if(DataValidator.isNull(request.getParameter("adoptionStatus"))) {
-			request.setAttribute("adoptionStatus", "adoptionStatus is required");
+		} else if (!DataValidator.isInteger(request.getParameter("age"))) {
+			request.setAttribute("age", "age must contain number");
 			pass = false;
 		}
-		
+		if (DataValidator.isNull(request.getParameter("adoptionStatus"))) {
+			request.setAttribute("adoptionStatus", "adoptionStatus is required");
+			pass = false;
+		} else if (!DataValidator.isName(request.getParameter("adoptionStatus"))) {
+			request.setAttribute("adoptionStatus", "adoption status must contain alphabets");
+			pass = false;
+		}
+
 		return pass;
 	}
-	
+
 	@Override
 	protected PetAdoptionBean populateBean(HttpServletRequest request) {
 		PetAdoptionBean bean = new PetAdoptionBean();
-		
+
 		bean.setId(DataUtility.getLong(request.getParameter("id")));
 		bean.setPetName(DataUtility.getString(request.getParameter("petName")));
 		bean.setPetType(DataUtility.getString(request.getParameter("petType")));
 		bean.setBreed(DataUtility.getString(request.getParameter("breed")));
 		bean.setAge(DataUtility.getInt(request.getParameter("age")));
 		bean.setAdoptionStatus(DataUtility.getString(request.getParameter("adoptionStatus")));
-		
+
 		return bean;
 	}
 

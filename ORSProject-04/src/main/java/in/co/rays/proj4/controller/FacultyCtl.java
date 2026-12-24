@@ -12,8 +12,8 @@ import jakarta.servlet.annotation.WebServlet;
 import jakarta.servlet.http.HttpServletRequest;
 
 /**
- * FacultyCtl handles faculty-related operations such as validation,
- * populating faculty details, loading faculty data, and managing the faculty view.
+ * FacultyCtl handles faculty-related operations such as validation, populating
+ * faculty details, loading faculty data, and managing the faculty view.
  *
  * @author karunaChouhan
  */
@@ -23,8 +23,8 @@ public class FacultyCtl extends BaseCtl<FacultyBean, FacultyModel> {
 	private static Logger log = Logger.getLogger(FacultyCtl.class);
 
 	/**
-	 * Validates the faculty details received from the HTTP request.
-	 * Checks whether all required fields are provided.
+	 * Validates the faculty details received from the HTTP request. Checks whether
+	 * all required fields are provided.
 	 *
 	 * @param request HttpServletRequest containing faculty details
 	 * @return true if all required fields are valid, otherwise false
@@ -44,20 +44,32 @@ public class FacultyCtl extends BaseCtl<FacultyBean, FacultyModel> {
 			request.setAttribute("firstName", "First name is required");
 			log.warn("First name is required");
 			pass = false;
+		} else if (!DataValidator.isName(request.getParameter("firstName"))) {
+			request.setAttribute("firstName", "first name must contain alphabets");
+			pass = false;
 		}
 		if (DataValidator.isNull(request.getParameter("lastName"))) {
 			request.setAttribute("lastName", "Last name is required");
 			log.warn("Last name is required");
+			pass = false;
+		} else if (!DataValidator.isName(request.getParameter("lastName"))) {
+			request.setAttribute("lastName", "last name must contain alphabets");
 			pass = false;
 		}
 		if (DataValidator.isNull(request.getParameter("email"))) {
 			request.setAttribute("email", "Email is required");
 			log.warn("Email is required");
 			pass = false;
+		} else if (!DataValidator.isEmail(request.getParameter("email"))) {
+			request.setAttribute("email", "invalid email");
+			pass = false;
 		}
 		if (DataValidator.isNull(request.getParameter("mobileNo"))) {
 			request.setAttribute("mobileNo", "Mobile number is required");
 			log.warn("Mobile number is required");
+			pass = false;
+		} else if (!DataValidator.isPhoneNo(request.getParameter("mobileNo"))) {
+			request.setAttribute("mobileNo", "invalid mobile number");
 			pass = false;
 		}
 		if (DataValidator.isNull(request.getParameter("address"))) {
@@ -74,6 +86,9 @@ public class FacultyCtl extends BaseCtl<FacultyBean, FacultyModel> {
 			request.setAttribute("dob", "Dob is required");
 			log.warn("Date of birth is required");
 			pass = false;
+		} else if (!DataValidator.isDate(request.getParameter("dob"))) {
+			request.setAttribute("dob", "invalid dob");
+			pass = false;
 		}
 
 		if (pass) {
@@ -87,8 +102,8 @@ public class FacultyCtl extends BaseCtl<FacultyBean, FacultyModel> {
 	}
 
 	/**
-	 * Populates the FacultyBean object with faculty details
-	 * received from the HTTP request.
+	 * Populates the FacultyBean object with faculty details received from the HTTP
+	 * request.
 	 *
 	 * @param request HttpServletRequest containing faculty details
 	 * @return populated FacultyBean object
@@ -119,8 +134,8 @@ public class FacultyCtl extends BaseCtl<FacultyBean, FacultyModel> {
 	}
 
 	/**
-	 * Loads the faculty list from the database and stores it
-	 * as a request attribute for use in the view.
+	 * Loads the faculty list from the database and stores it as a request attribute
+	 * for use in the view.
 	 *
 	 * @param request HttpServletRequest used to store the faculty list
 	 */

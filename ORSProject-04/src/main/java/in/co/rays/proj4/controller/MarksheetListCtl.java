@@ -33,7 +33,7 @@ public class MarksheetListCtl extends BaseListCtl<MarksheetBean, MarksheetModel>
 
 		MarksheetBean bean = new MarksheetBean();
 
-		bean.setRollNo(DataUtility.getString(request.getParameter("rollId")));
+		bean.setRollNo(DataUtility.getString(request.getParameter("rollNo")));
 		bean.setStudentId(DataUtility.getLong(request.getParameter("studentId")));
 		bean.setName(DataUtility.getString(request.getParameter("name")));
 		bean.setPhysics(DataUtility.getInt(request.getParameter("physics")));

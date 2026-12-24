@@ -11,102 +11,147 @@ import jakarta.servlet.annotation.WebServlet;
 import jakarta.servlet.http.HttpServletRequest;
 
 /**
- * ATMCtl handles HTTP requests related to ATM information.
- * It validates request parameters, populates the ATMBean,
- * and provides the ATMModel and corresponding view.
+ * ATMCtl handles HTTP requests related to ATM information. It validates request
+ * parameters, populates the ATMBean, and provides the ATMModel and
+ * corresponding view.
  *
  * @author karunaChouhan
  */
 @WebServlet("/ctl/ATMCtl")
 public class ATMCtl extends BaseCtl<ATMBean, ATMModel> {
 
-    private static Logger log = Logger.getLogger(ATMCtl.class);
+	private static Logger log = Logger.getLogger(ATMCtl.class);
 
-    @Override
-    protected boolean validate(HttpServletRequest request) {
+	/*
+	 * @Override protected boolean validate(HttpServletRequest request) {
+	 * 
+	 * log.debug("ATMCtl validate method started");
+	 * 
+	 * boolean pass = true;
+	 * 
+	 * if (DataValidator.isNull(request.getParameter("location"))) {
+	 * request.setAttribute("location", "location is required");
+	 * log.warn("Location is required"); pass = false; }
+	 * 
+	 * if (DataValidator.isNull(request.getParameter("bankName"))) {
+	 * request.setAttribute("bankName", "bank name is required");
+	 * log.warn("Bank name is required"); pass = false; }
+	 * 
+	 * if (DataValidator.isNull(request.getParameter("cashAvailable"))) {
+	 * request.setAttribute("cashAvailable", "cash is required");
+	 * log.warn("Cash available is required"); pass = false; }
+	 * 
+	 * if (DataValidator.isNull(request.getParameter("status"))) {
+	 * request.setAttribute("status", "status is required");
+	 * log.warn("Status is required"); pass = false; }
+	 * 
+	 * if (pass) { log.info("ATM form validation successful"); } else {
+	 * log.error("ATM form validation failed"); }
+	 * 
+	 * log.debug("ATMCtl validate method completed");
+	 * 
+	 * return pass; }
+	 */
 
-        log.debug("ATMCtl validate method started");
+	@Override
+	protected boolean validate(HttpServletRequest request) {
 
-        boolean pass = true;
+		log.debug("ATMCtl validate method started");
 
-        if (DataValidator.isNull(request.getParameter("location"))) {
-            request.setAttribute("location", "location is required");
-            log.warn("Location is required");
-            pass = false;
-        }
+		boolean pass = true;
 
-        if (DataValidator.isNull(request.getParameter("bankName"))) {
-            request.setAttribute("bankName", "bank name is required");
-            log.warn("Bank name is required");
-            pass = false;
-        }
+		if (DataValidator.isNull(request.getParameter("location"))) {
+			request.setAttribute("location", "location is required");
+			log.warn("Location is required");
+			pass = false;
+		}else if(!DataValidator.isName(request.getParameter("location"))) {
+			request.setAttribute("location", "location should contain alphabets");
+			pass = false;
+		}
 
-        if (DataValidator.isNull(request.getParameter("cashAvailable"))) {
-            request.setAttribute("cashAvailable", "cash is required");
-            log.warn("Cash available is required");
-            pass = false;
-        }
+		if (DataValidator.isNull(request.getParameter("bankName"))) {
+		    request.setAttribute("bankName", "bank name is required");
+		    log.warn("Bank name is required");
+		    pass = false;
+		} else if (!DataValidator.isName(request.getParameter("bankName"))) {
+		    request.setAttribute("bankName", "Please enter valid bank name");
+		    log.warn("Invalid bank name");
+		    pass = false;
+		}
 
-        if (DataValidator.isNull(request.getParameter("status"))) {
-            request.setAttribute("status", "status is required");
-            log.warn("Status is required");
-            pass = false;
-        }
+		if (DataValidator.isNull(request.getParameter("cashAvailable"))) {
+			request.setAttribute("cashAvailable", "cash is required");
+			log.warn("Cash available is required");
+			pass = false;
+		} else if (!DataValidator.isDouble(request.getParameter("cashAvailable"))) {
+			request.setAttribute("cashAvailable", "cash must be numeric");
+			log.warn("Invalid cash available");
+			pass = false;
+		}
 
-        if (pass) {
-            log.info("ATM form validation successful");
-        } else {
-            log.error("ATM form validation failed");
-        }
+		if (DataValidator.isNull(request.getParameter("status"))) {
+			request.setAttribute("status", "status is required");
+			log.warn("Status is required");
+			pass = false;
+		}else if(!DataValidator.isName(request.getParameter("status"))) {
+			request.setAttribute("status", "status should contain alphabets");
+			pass = false;
+		}
 
-        log.debug("ATMCtl validate method completed");
+		if (pass) {
+			log.info("ATM form validation successful");
+		} else {
+			log.error("ATM form validation failed");
+		}
 
-        return pass;
-    }
+		log.debug("ATMCtl validate method completed");
 
-    @Override
-    protected ATMBean populateBean(HttpServletRequest request) {
+		return pass;
+	}
 
-        log.debug("ATMCtl populateBean method started");
+	@Override
+	protected ATMBean populateBean(HttpServletRequest request) {
 
-        ATMBean bean = new ATMBean();
+		log.debug("ATMCtl populateBean method started");
 
-        bean.setId(DataUtility.getLong(request.getParameter("id")));
-        bean.setLocation(DataUtility.getString(request.getParameter("location")));
-        bean.setBankName(DataUtility.getString(request.getParameter("bankName")));
-        bean.setCashAvailable(DataUtility.getDouble(request.getParameter("cashAvailable")));
-        bean.setStatus(DataUtility.getString(request.getParameter("status")));
+		ATMBean bean = new ATMBean();
 
-        populateDTO(bean, request);
+		bean.setId(DataUtility.getLong(request.getParameter("id")));
+		bean.setLocation(DataUtility.getString(request.getParameter("location")));
+		bean.setBankName(DataUtility.getString(request.getParameter("bankName")));
+		bean.setCashAvailable(DataUtility.getDouble(request.getParameter("cashAvailable")));
+		bean.setStatus(DataUtility.getString(request.getParameter("status")));
 
-        log.info("ATMBean populated successfully");
-        log.debug("ATMCtl populateBean method completed");
+		populateDTO(bean, request);
 
-        return bean;
-    }
+		log.info("ATMBean populated successfully");
+		log.debug("ATMCtl populateBean method completed");
 
-    @Override
-    public ATMModel getModel() {
+		return bean;
+	}
 
-        log.debug("ATMCtl getModel method started");
+	@Override
+	public ATMModel getModel() {
 
-        ATMModel model = new ATMModel();
+		log.debug("ATMCtl getModel method started");
 
-        log.info("ATMModel object created successfully");
-        log.debug("ATMCtl getModel method completed");
+		ATMModel model = new ATMModel();
 
-        return model;
-    }
+		log.info("ATMModel object created successfully");
+		log.debug("ATMCtl getModel method completed");
 
-    @Override
-    public String getView() {
+		return model;
+	}
 
-        log.debug("ATMCtl getView method started");
+	@Override
+	public String getView() {
 
-        log.info("ATM view returned successfully");
+		log.debug("ATMCtl getView method started");
 
-        log.debug("ATMCtl getView method completed");
+		log.info("ATM view returned successfully");
 
-        return ORSView.ATM_VIEW;
-    }
+		log.debug("ATMCtl getView method completed");
+
+		return ORSView.ATM_VIEW;
+	}
 }

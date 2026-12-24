@@ -51,10 +51,16 @@ public class UserRegistrationCtl extends BaseCtl<UserBean, UserModel> {
 			log.warn("First name is required");
 			request.setAttribute("firstName", "firstName is required");
 			pass = false;
+		} else if (!DataValidator.isName(request.getParameter("firstName"))) {
+			request.setAttribute("firstName", "first name must contain alphabet");
+			pass = false;
 		}
 		if (DataValidator.isNull(request.getParameter("lastName"))) {
 			log.warn("Last name is required");
 			request.setAttribute("lastName", "lastName is required");
+			pass = false;
+		} else if (!DataValidator.isName(request.getParameter("lastName"))) {
+			request.setAttribute("lastName", "last name must contain alphabet");
 			pass = false;
 		}
 		if (DataValidator.isNull(request.getParameter("login"))) {
@@ -70,10 +76,16 @@ public class UserRegistrationCtl extends BaseCtl<UserBean, UserModel> {
 			log.warn("Password is required");
 			request.setAttribute("password", "password is required");
 			pass = false;
+		} else if (!DataValidator.isPassword(request.getParameter("password"))) {
+			request.setAttribute("password", "invalid password format");
+			pass = false;
 		}
 		if (DataValidator.isNull(request.getParameter("confirmPassword"))) {
 			log.warn("Confirm password is required");
 			request.setAttribute("confirmPassword", "confirmPassword is required");
+			pass = false;
+		} else if (!DataValidator.isPassword(request.getParameter("confirmPassword"))) {
+			request.setAttribute("confirmPassword", "invalid password");
 			pass = false;
 		}
 		if (DataValidator.isNull(request.getParameter("gender"))) {
@@ -84,6 +96,9 @@ public class UserRegistrationCtl extends BaseCtl<UserBean, UserModel> {
 		if (DataValidator.isNull(request.getParameter("dob"))) {
 			log.warn("Date of birth is required");
 			request.setAttribute("dob", "dob is required");
+			pass = false;
+		} else if (!DataValidator.isDate(request.getParameter("dob"))) {
+			request.setAttribute("dob", "invalid dob");
 			pass = false;
 		}
 		if (!request.getParameter("password").equals(request.getParameter("confirmPassword"))
